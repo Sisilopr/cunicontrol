@@ -1,0 +1,58 @@
+<html lang="es">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <meta property="og:title" content="CuniControl"/>
+    <meta property="og:description" content="Sistema profesional de gestión y seguimiento de conejos"/>
+    <meta name="build-version" content="2.0.0"/>
+    <meta property="og:image" content="https://019bde5a-7925-762c-b579-d66b0faa5e14.mochausercontent.com/og-image.png"/>
+    <meta property="og:url" content="https://cunicontrol.mocha.app"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:author" content="CuniControl"/>
+    <meta property="og:site_name" content="CuniControl"/>
+    <meta property="twitter:card" content="summary_large_image"/>
+    <meta property="twitter:title" content="CuniControl"/>
+    <meta property="twitter:description" content="Sistema profesional de gestión y seguimiento de conejos"/>
+    <meta property="twitter:image" content="https://019bde5a-7925-762c-b579-d66b0faa5e14.mochausercontent.com/og-image.png"/>
+    <!-- PWA Meta Tags -->    <meta name="theme-color" content="#9b87f5"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+    <meta name="apple-mobile-web-app-title" content="CuniControl"/>
+    <!-- Icons -->    <link rel="shortcut icon" href="https://019bde5a-7925-762c-b579-d66b0faa5e14.mochausercontent.com/pwa-icon-192.png" type="image/png"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="https://019bde5a-7925-762c-b579-d66b0faa5e14.mochausercontent.com/pwa-icon-512.png" type="image/png"/>
+    <link rel="icon" type="image/png" sizes="192x192" href="https://019bde5a-7925-762c-b579-d66b0faa5e14.mochausercontent.com/pwa-icon-192.png"/>
+    <link rel="icon" type="image/png" sizes="512x512" href="https://019bde5a-7925-762c-b579-d66b0faa5e14.mochausercontent.com/pwa-icon-512.png"/>
+    <!-- PWA Manifest -->    <link rel="manifest" href="/manifest.json"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+    <title>
+      CuniControl
+    </title>
+  </head>
+  <body>
+    <div id="root">
+    </div>
+    <script type="module" src="/src/react-app/main.tsx">
+    </script>
+    <script>
+      // Register Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
+            .then((registration) => {
+              console.log('Service Worker registered:', registration);
+              // Check for updates every 30 seconds
+              setInterval(() => {
+                registration.update();
+              }, 30000);
+            })
+            .catch((error) => {
+              console.log('Service Worker registration failed:', error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+ALTER TABLE breedings ADD COLUMN user_id INTEGER;
+ALTER TABLE litters ADD COLUMN user_id INTEGER;
